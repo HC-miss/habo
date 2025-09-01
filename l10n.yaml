@@ -1,0 +1,8 @@
+arb-dir: lib/core/l10n
+template-arb-file: intl_en.arb
+output-localization-file: app_localizations.dart
+# 决定生成的输出文件是作为 synthetic package 还是在 Flutter 项目中指定的目录下生成。该标志默认为 true。
+# synthetic-package 设置为 false 时，默认会在 arb-dir 指定的目录下生成本地化文件。如果指定了 output-dir 目录，则会在该目录下生成文件
+# https://docs.flutter.dev/release/breaking-changes/flutter-generate-i10n-source 官方准备删除这个功能，因为出问题
+synthetic-package: false
+output-dir: lib/core/generated/l10n/
