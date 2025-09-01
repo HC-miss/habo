@@ -57,4 +57,22 @@ class HabitRepository {
   int getHabitCount() {
     return habitsBox.length;
   }
+
+  // 清空所有数据
+  Future<void> clearAll() async {
+    await Future.wait([habitsBox.clear(), eventBox.clear()]);
+  }
+
+  // 批量添加Habit
+  Future<void> batchAddHabit(List<HiveHabit> habits) async {
+    await habitsBox.addAll(habits);
+  }
+
+  // 批量添加Event
+  Future<void> batchAddEvent(List<HiveEvent> events) async {
+    // 列表转map key为"${habitId.toString()}_$dateTime}" 值为event
+    await eventBox.putAll({
+      for (var event in events) "${event.habitId}_${event.dateTime}": event,
+    });
+  }
 }

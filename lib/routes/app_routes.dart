@@ -6,7 +6,6 @@ abstract class AppRoutes {
   static const String splashPage = '/splash';
   static const String editHabitPage = '/edit_habit';
   static const String statisticsPage = '/statistics';
-  // static const String loginPage = '/login';
-  // static const String settingPage = '/setting';
-  // static const String readerPage = '/reader';
+  static const String onboardingPage = '/onboarding';
+  static const String settingPage = '/setting';
 }

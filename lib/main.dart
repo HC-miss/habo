@@ -24,6 +24,7 @@ class MovieLabApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       initialBinding: DependencyInjectionBindings(),
 
       // 国际化支持

@@ -30,11 +30,14 @@ class HabitItemState extends State<HabitItem> {
     _updateLastStreak();
   }
 
+  // 连续达成天数相关状态
   bool _orangeStreak = false;
   bool _streakVisible = false;
+  // 日历显示格式相关状态
   CalendarFormat _calendarFormat = CalendarFormat.week;
   bool _showMonth = false;
   String _actualMonth = '';
+
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
   SettingService settingService = SettingService.to;
@@ -134,12 +137,14 @@ class HabitItemState extends State<HabitItem> {
 
   reloadMonth(DateTime selectedDay) {
     _showMonth = (_calendarFormat == CalendarFormat.month);
+    // 格式化年月显示
     _actualMonth = DateFormat(
       'yMMMM',
       Get.locale?.languageCode,
     ).format(selectedDay).capitalize!;
   }
 
+  // 日历显示格式切换
   _onFormatChanged(CalendarFormat format) {
     if (_calendarFormat != format) {
       setState(() {
@@ -176,18 +181,21 @@ class HabitItemState extends State<HabitItem> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // 头部 用于显示习惯、编辑按钮以及连续天数
           HabitHeader(
             habitModel: widget.habit,
             streakVisible: _streakVisible,
             orangeStreak: _orangeStreak,
           ),
 
+          // 显示当前年月份
           if (_showMonth && settingService.settingData.value.showMonthName)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4.0),
               child: Text(_actualMonth),
             ),
 
+          // 显示日历组件
           TableCalendar(
             locale: Get.locale?.languageCode,
             focusedDay: _focusedDay,

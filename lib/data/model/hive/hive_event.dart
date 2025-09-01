@@ -23,4 +23,22 @@ class HiveEvent extends HiveObject {
     String formattedDate = DateFormat('yyyy-MM-dd').format(dateTime);
     return 'HiveEvent(habitId: $habitId, dateTime: $formattedDate, dayType: $dayType, comment: $comment)';
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'habitId': habitId,
+      'dateTime': dateTime.toIso8601String(),
+      'dayType': dayType.index,
+      'comment': comment,
+    };
+  }
+
+  factory HiveEvent.fromJson(Map<String, dynamic> json) {
+    return HiveEvent(
+      habitId: json['habitId'],
+      dateTime: DateTime.parse(json['dateTime'] as  String),
+      dayType: DayType.values[json['dayType'] as int],
+      comment: json['comment'],
+    );
+  }
 }

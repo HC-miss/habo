@@ -64,8 +64,8 @@ class HabitsPage extends GetView<HabitsController> {
           color: Colors.grey.shade400,
           tooltip: AppLocalizations.of(context)?.settings,
           onPressed: () {
-            // TODO goSettings hideSnackBar
-            // Get.toNamed(AppRoutes.settingsPage);
+            Get.closeCurrentSnackbar();
+            Get.toNamed(AppRoutes.settingPage);
           },
         ),
       ],

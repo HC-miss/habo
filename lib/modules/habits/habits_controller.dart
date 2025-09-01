@@ -77,9 +77,7 @@ class HabitsController extends GetxController with StateMixin {
         AwesomeNotifications().requestPermissionToSendNotifications().then((
           value,
         ) {
-          debugPrint('btnOkOnPress Is notification allowed: $value');
           resetNotifications();
-          initNotifications();
         });
       },
     ).show();

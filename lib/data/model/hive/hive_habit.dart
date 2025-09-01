@@ -85,4 +85,47 @@ class HiveHabit extends HiveObject {
   String toString() {
     return 'HiveHabit{id: $id, position: $position, title: $title';
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'position': position,
+      'title': title,
+      'twoDayRule': twoDayRule,
+      'cue': cue,
+      'routine': routine,
+      'reward': reward,
+      'showReward': showReward,
+      'advanced': advanced,
+      'notification': notification,
+      'notTime': {'hour': notTime.hour, 'minute': notTime.minute},
+      'sanction': sanction,
+      'showSanction': showSanction,
+      'accountant': accountant,
+    };
+  }
+
+  factory HiveHabit.fromJson(Map<String, dynamic> json) {
+    final notTimeMap = json['notTime'];
+
+    return HiveHabit(
+      id: json['id'],
+      position: json['position'],
+      title: json['title'],
+      twoDayRule: json['twoDayRule'],
+      cue: json['cue'],
+      routine: json['routine'],
+      reward: json['reward'],
+      showReward: json['showReward'],
+      advanced: json['advanced'],
+      notification: json['notification'],
+      notTime: TimeOfDay(
+        hour: notTimeMap['hour'],
+        minute: notTimeMap['minute'],
+      ),
+      sanction: json['sanction'],
+      showSanction: json['showSanction'],
+      accountant: json['accountant'],
+    );
+  }
 }
