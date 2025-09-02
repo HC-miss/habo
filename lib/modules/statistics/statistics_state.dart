@@ -1,5 +1,7 @@
+import 'package:habo/core/utils/statistics.dart';
+
 class StatisticsState {
-  StatisticsState() {
-    ///Initialize variables
-  }
+  AllStatistics allStatistics;
+
+  StatisticsState({required this.allStatistics});
 }

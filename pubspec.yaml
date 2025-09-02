@@ -58,6 +58,8 @@ dependencies:
   url_launcher: ^6.3.2
   file_picker: ^10.3.2
   flutter_file_dialog: ^3.0.2
+  # 最新版有问题
+  fl_chart: ^0.64.0
 
 
 dev_dependencies:
