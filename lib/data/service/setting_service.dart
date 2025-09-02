@@ -53,7 +53,6 @@ class SettingService extends GetxService {
       // 每日提醒时间
       resetAppNotificationIfMissing(settingData.value.dailyNotTime);
     }
-
   }
 
   /// 播放检查声音

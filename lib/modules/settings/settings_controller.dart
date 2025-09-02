@@ -77,6 +77,8 @@ class SettingsController extends GetxController {
     settingService.settingData.update((setting) {
       setting!.showDailyNot = value;
     });
+    // 重置系统每日通知
+    settingService.resetAppNotification();
   }
 
   // 调整是否有提示音
